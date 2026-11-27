@@ -5,6 +5,8 @@ const frame = document.querySelector('#sim-frame');
 const panel = document.querySelector('#main-panel');
 const cover = document.querySelector('#community-cover');
 const coverChoice = document.querySelector('#cover-choice');
+const settings = document.querySelector('#preview-settings');
+const follow = document.querySelector('#community-follow');
 const gallery = document.querySelector('#gallery-dialog');
 const message = document.querySelector('#message-dialog');
 const messageForm = document.querySelector('#message-form');
@@ -249,6 +251,22 @@ messageForm.addEventListener('submit', event => {
   messageResult.hidden = false;
 });
 coverChoice.addEventListener('change', updateCover);
+follow.addEventListener('click', () => {
+  const subscribed = follow.getAttribute('aria-pressed') !== 'true';
+  follow.setAttribute('aria-pressed', String(subscribed));
+  follow.textContent = subscribed ? 'Вы подписаны' : 'Подписаться';
+  document.querySelector('#follow-status').textContent = subscribed ? 'Пробная подписка включена.' : 'Пробная подписка отключена.';
+});
+settings.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && settings.open) {
+    settings.open = false;
+    settings.querySelector('summary').focus();
+  }
+});
+settings.querySelector('a[href="#scheduled"]').addEventListener('click', event => {
+  settings.open = false;
+  if (location.hash === event.currentTarget.hash) navigate(true);
+});
 panel.addEventListener('change', event => {
   if (event.target.id === 'scheduled-choice') {
     history.replaceState(null, '', `#${event.target.value}`);

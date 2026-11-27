@@ -7,35 +7,34 @@
   <title>Симулятор сообщества · PLATO interior</title>
   <link rel="icon" href="assets/avatar.png">
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="simulator.css">
+  <link rel="stylesheet" href="simulator.css?v=visitor">
   <script src="content.js" defer></script>
-  <script src="simulator.js" defer></script>
+  <script src="simulator.js?v=visitor" defer></script>
 </head>
 <body class="sim-page">
   <a class="skip" href="#main">К содержанию</a>
   <header class="topbar">
     <div class="wrap topbar-inner">
-      <a class="brand" href="index.html"><img src="assets/avatar.png" width="36" height="36" alt=""> PLATO <span>interior</span></a>
-      <nav class="main-nav" aria-label="Страницы">
+      <a class="brand" href="simulator.html"><img src="assets/avatar.png" width="36" height="36" alt=""> PLATO <span>interior</span></a>
+      <div class="sim-header-actions">
         <a href="index.html">План запуска</a>
-        <a href="simulator.html" aria-current="page">Симулятор ВК</a>
-      </nav>
+        <details class="preview-settings" id="preview-settings">
+          <summary>Настройки макета</summary>
+          <div class="settings-card">
+            <p class="small muted">Действия доступны только в этом макете.</p>
+            <div class="preview-controls" role="group" aria-label="Вид устройства">
+              <button type="button" data-view="wide" aria-pressed="true">Компьютер</button>
+              <button type="button" data-view="phone" aria-pressed="false">Телефон</button>
+            </div>
+            <label>Обложка<select id="cover-choice"><option value="original">Стрешнево</option><option value="concept">Концепт из ChatGPT</option></select></label>
+            <a href="#scheduled">Темы из календаря →</a>
+          </div>
+        </details>
+      </div>
     </div>
   </header>
   <main class="wrap simulator" id="main">
-    <div class="preview-heading">
-      <div><h1>Симулятор ВК</h1><p class="muted">Предпросмотр сообщества PLATO interior</p></div>
-      <div class="view-actions">
-        <div class="preview-controls" role="group" aria-label="Вид устройства">
-          <button type="button" data-view="wide" aria-pressed="true">Компьютер</button>
-          <button type="button" data-view="phone" aria-pressed="false">Телефон</button>
-        </div>
-      </div>
-    </div>
-    <nav class="preview-jumps" aria-label="Быстрые переходы">
-      <a href="#feed">К ленте ↓</a>
-      <a href="#scheduled">Темы из календаря ↓</a>
-    </nav>
+    <h1 class="screen-reader">Макет сообщества PLATO interior во ВКонтакте</h1>
     <div class="social-workspace">
       <nav class="sim-rail" aria-label="Навигация предпросмотра">
         <a href="#feed"><span aria-hidden="true">≡</span>Лента сообщества</a>
@@ -47,10 +46,6 @@
         <a class="rail-back" href="index.html"><span aria-hidden="true">←</span>К плану запуска</a>
       </nav>
     <div class="sim-frame" id="sim-frame" data-mode="wide">
-      <div class="frame-top">
-        <span class="demo-label"><span class="frame-dot" aria-hidden="true"></span> Режим предпросмотра</span>
-        <label><span>Обложка</span><select id="cover-choice"><option value="original">Стрешнево</option><option value="concept">Концепт из ChatGPT</option></select></label>
-      </div>
       <section class="community-card" aria-labelledby="community-name">
         <figure class="cover-figure">
           <img class="community-cover" id="community-cover" src="assets/cover.jpg" alt="Обложка PLATO interior с визуализацией квартиры в Стрешневе" width="1920" height="768">
@@ -58,7 +53,11 @@
         <div class="community-identity">
           <img class="identity-avatar" src="assets/avatar.png" width="78" height="78" alt="">
           <div class="identity-text"><h2 id="community-name">ПЛАТО Интерьеры</h2><p>Елена Плато · дизайн квартир в Москве</p><p class="identity-intro">От планировки и света до решений на стройке</p></div>
-          <button class="button primary" id="message-open" type="button">Написать</button>
+          <div class="community-actions">
+            <button class="button primary" id="message-open" type="button">Написать</button>
+            <button class="button secondary" id="community-follow" type="button" aria-pressed="false">Подписаться</button>
+            <span class="screen-reader" id="follow-status" aria-live="polite"></span>
+          </div>
         </div>
         <nav class="community-nav" aria-label="Разделы сообщества">
           <button type="button" data-panel="feed" aria-pressed="true">Лента</button>
