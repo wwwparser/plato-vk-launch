@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="План запуска PLATO interior во ВКонтакте. Чек-листы, календарь и материалы.">
+  <title>План запуска · PLATO interior</title>
+  <link rel="icon" href="assets/avatar.png">
+  <link rel="stylesheet" href="style.css">
+  <script src="content.js" defer></script>
+  <script src="plan.js" defer></script>
+</head>
+<body class="plan-page">
+  <a class="skip" href="#main">К содержанию</a>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="index.html"><img src="assets/avatar.png" width="36" height="36" alt=""> PLATO <span>interior</span></a>
+      <nav class="main-nav" aria-label="Страницы">
+        <a href="index.html" aria-current="page">План запуска</a>
+        <a href="simulator.html">Симулятор ВК <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap" id="main">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">1 декабря 2026 — 27 мая 2027</p>
+        <h1>План запуска<br>сообщества <em>ВКонтакте</em></h1>
+        <p class="hero-deck">От настройки страницы до первых публикаций и работы с обращениями. Отмечайте выполненное и сверяйтесь с календарём на полгода.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#checklist">Открыть чек-лист <span aria-hidden="true">↓</span></a>
+          <a class="quiet" href="simulator.html">Посмотреть сообщество <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+      <figure class="hero-image">
+        <img src="assets/975-978.jpg" alt="Визуализация квартиры в Стрешневе с круглым столом и светлой гостиной" width="800" height="580">
+        <figcaption>ЖК Стрешнево <span>Визуализация · 45 м²</span></figcaption>
+      </figure>
+    </section>
+    <section class="overview" aria-label="Состав плана">
+      <a href="#checklist"><strong>14 дней</strong><span>на первые шаги</span></a>
+      <a href="#calendar"><strong>52 публикации</strong><span>с темами и исходниками</span></a>
+      <a href="simulator.html#feed"><strong>4 поста</strong><span>целиком в симуляторе</span></a>
+    </section>
+    <div class="work-layout">
+      <aside class="contents" aria-label="Разделы плана">
+        <p class="eyebrow">Рабочий план</p>
+        <a href="#checklist">Запуск и чек-лист</a>
+        <a href="#calendar">Календарь публикаций</a>
+        <a href="#routine">Работа после запуска</a>
+        <a href="#materials">Материалы для загрузки</a>
+      </aside>
+      <div class="work-content">
+        <section id="checklist" aria-labelledby="check-title">
+          <div class="section-heading">
+            <div><p class="eyebrow">Первые две недели</p><h2 id="check-title">Чек-лист запуска</h2></div>
+            <p id="progress-label" class="progress-label" aria-live="polite"></p>
+          </div>
+          <progress id="progress" max="1" value="0" aria-label="Готовность к запуску"></progress>
+          <p class="muted small" id="storage-note">Отметки сохраняются в этом браузере.</p>
+          <div id="stages" class="stages"></div>
+        </section>
+        <section id="calendar" aria-labelledby="calendar-title">
+          <div class="section-heading"><div><p class="eyebrow">Декабрь — май</p><h2 id="calendar-title">Календарь публикаций</h2></div></div>
+          <p class="muted small">Если дата запуска меняется, сдвиньте расписание целиком и сохраните порядок публикаций.</p>
+          <div class="calendar-controls">
+            <label>Месяц<select id="calendar-month"></select></label>
+            <label>Поиск по темам<input id="calendar-query" type="search" placeholder="Например, Foriver"></label>
+          </div>
+          <p id="calendar-count" class="muted small" aria-live="polite"></p>
+          <div id="calendar-list" class="calendar-list"></div>
+        </section>
+        <section id="routine" aria-labelledby="routine-title">
+          <div class="section-heading"><div><p class="eyebrow">После первых публикаций</p><h2 id="routine-title">Рабочий ритм</h2></div></div>
+          <div class="routine-grid">
+            <article><h3>Каждую неделю</h3><p>Подобрать два исходника. Уточнить у Елены детали проекта, права на изображения и подпись стадии. Подготовить текст, кадры и один следующий шаг для читателя.</p></article>
+            <article><h3>Спустя 72 часа</h3><p>Зафиксировать уникальный охват, реакции, комментарии, репосты и содержательные вопросы. Пометить рекламу и переходы из Telegram, если о них известно.</p></article>
+            <article><h3>Раз в месяц</h3><p>Сравнить записи одного формата. Посчитать диалоги, обращения с городом, площадью и задачей и договорённости об обсуждении. Выбрать одну проверку на следующий месяц.</p></article>
+          </div>
+        </section>
+        <section id="materials" aria-labelledby="materials-title">
+          <div class="section-heading"><div><p class="eyebrow">Рабочие файлы</p><h2 id="materials-title">Материалы для загрузки</h2></div></div>
+          <div class="downloads">
+            <a href="assets/vk-assets.zip" download><strong>Оформление сообщества</strong><span>ZIP · 13 изображений ↓</span></a>
+            <a href="assets/calendar.xlsx" download><strong>Календарь в Excel</strong><span>XLSX · 52 записи ↓</span></a>
+            <a href="assets/calendar.csv" download><strong>Календарь для импорта</strong><span>CSV · 52 записи ↓</span></a>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+  <footer class="wrap footer"><a href="simulator.html">Открыть симулятор ВК →</a><span>PLATO interior · рабочий комплект</span></footer>
+</body>
+</html>
