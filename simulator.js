@@ -46,8 +46,12 @@ function dateLabel(date) {
 
 function imageButton(key, label, extraClass = '') {
   const [title, files] = galleryInfo[key];
+  const thumbnail = (file, alt = '') => `<img src="assets/${file}" alt="${escape(alt)}" loading="lazy">`;
+  const images = files.length > 1
+    ? `<span class="post-photo-grid">${thumbnail(files[0], label)}<span class="photo-detail">${files.slice(1, 3).map(file => thumbnail(file)).join('')}</span></span>`
+    : thumbnail(files[0], label);
   return `<button type="button" class="post-image ${extraClass}" data-gallery="${key}" aria-label="Открыть изображения: ${escape(title)}">
-    <img src="assets/${files[0]}" alt="${escape(label)}" loading="lazy">
+    ${images}
     <span class="image-label">${escape(label)}${files.length > 1 ? ` · ${files.length} кадра` : ''}</span></button>`;
 }
 
@@ -55,15 +59,19 @@ function postTemplate(post, index) {
   const isPinned = index === -1;
   const [key, caption] = isPinned ? ['pinned', 'Обложка закреплённого поста'] : previewMedia[index];
   const id = isPinned ? 'pinned' : `post-${index + 1}`;
-  const meta = isPinned ? 'Закреплённая запись' : `${dateLabel(data.calendar[index].date)} · черновик`;
-  return `<article class="feed-post sim-card" id="${id}" aria-labelledby="${id}-title">
+  const entry = isPinned ? null : data.calendar[index];
+  const meta = isPinned ? 'Закреплённая запись' : `${dateLabel(entry.date)} · черновик`;
+  const sources = entry ? entry.sources.split(/\s+/).filter(Boolean) : [];
+  return `<article class="feed-post sim-card${isPinned ? ' pinned-post' : ''}" id="${id}" aria-labelledby="${id}-title">
     <div class="post-byline"><img src="assets/avatar.png" width="40" height="40" alt=""><div><strong>ПЛАТО Интерьеры</strong><span>${meta}</span></div></div>
     <h3 id="${id}-title" tabindex="-1">${escape(post.title)}</h3>
     <div class="post-copy">${paragraphs(post.body.slice(0, 1))}</div>
     ${post.body.length > 1 ? `<details class="read-post"><summary>Читать полностью</summary><div class="post-copy">${paragraphs(post.body.slice(1))}</div></details>` : ''}
+    ${isPinned ? '<div class="pinned-links"><a href="#projects">Посмотреть проекты →</a><a href="#process">Из чего состоит проект →</a></div>' : ''}
     ${imageButton(key, caption, key === 'process' || key === 'pinned' ? 'graphic' : '')}
     ${key === 'site' ? '<button type="button" class="post-image graphic" data-gallery="site-card" aria-label="Открыть карточку о работе на стройке"><img src="assets/post-site.png" alt="Карточка: освещение, кондиционирование и раскладка керамогранита" loading="lazy"><span class="image-label">Карточка к посту</span></button>' : ''}
-    <div class="post-actions"><button class="text-button like-button" type="button" data-like="${id}" aria-pressed="${liked.has(id)}">${liked.has(id) ? '♥ Нравится' : '♡ Нравится'}</button><button class="text-button" type="button" data-message>Написать</button></div>
+    <div class="post-actions"><button class="text-button like-button" type="button" data-like="${id}" aria-pressed="${liked.has(id)}">${liked.has(id) ? '♥ Нравится' : '♡ Нравится'}</button>
+    ${isPinned ? '<button class="text-button" type="button" data-message>Написать Елене</button>' : sources.map((source, i) => `<a class="source-link" href="${escape(source)}" target="_blank" rel="noopener">${sources.length === 1 ? 'Исходник в Telegram' : i === 0 ? 'Этапы в Telegram' : 'Пример чертежей'} ↗</a>`).join('')}</div>
   </article>`;
 }
 
@@ -103,6 +111,7 @@ const panels = {
     ${imageButton('project', 'ЖК Стрешнево · визуализация')}
     <h3>Will Towers</h3><p>Проект, построенный на фактурах и оттенках. В галерее собраны ракурсы интерьера.</p>
     ${imageButton('tour', 'Will Towers · визуализация')}
+    <p class="project-source"><a href="https://t.me/plato_interior/940" target="_blank" rel="noopener">Открыть запись с 3D-туром ↗</a></p>
     <h3>Матвеевский Парк</h3><p>Реализованный тёмный санузел с тёплой подсветкой. По фотографиям можно рассмотреть свет и поверхности.</p>
     ${imageButton('bathroom', 'Матвеевский Парк · реализация')}`),
   process: () => articlePanel('Как я работаю', `<p>Сначала обсуждаю, как Вы пользуетесь квартирой и что хотите изменить. Из разговора складывается техническое задание, которое помогает согласовать решения по комнатам.</p>
@@ -152,8 +161,13 @@ function navigate(scroll) {
     }
     currentPanel = view;
   }
-  for (const button of document.querySelectorAll('.community-nav button')) {
-    button.setAttribute('aria-pressed', String(button.dataset.panel === view));
+  const active = scheduled ? 'scheduled' : view;
+  for (const button of document.querySelectorAll('.community-nav button, .sim-menu button')) {
+    button.setAttribute('aria-pressed', String(button.dataset.panel === active));
+  }
+  for (const link of document.querySelectorAll('.sim-rail a[href^="#"]')) {
+    if (link.hash === `#${active}`) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
   }
   if (scroll) {
     const target = articleHash ? document.getElementById(hash) : panel.querySelector('h2');

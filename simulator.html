@@ -7,6 +7,7 @@
   <title>Симулятор сообщества · PLATO interior</title>
   <link rel="icon" href="assets/avatar.png">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="simulator.css">
   <script src="content.js" defer></script>
   <script src="simulator.js" defer></script>
 </head>
@@ -23,25 +24,40 @@
   </header>
   <main class="wrap simulator" id="main">
     <div class="preview-heading">
-      <div><p class="eyebrow">Предпросмотр сообщества</p><h1>Симулятор ВК</h1><p class="muted">Демонстрационный макет с обложкой, статьями и лентой.</p></div>
+      <div><h1>Симулятор ВК</h1><p class="muted">Предпросмотр сообщества PLATO interior</p></div>
       <div class="view-actions">
         <div class="preview-controls" role="group" aria-label="Вид устройства">
           <button type="button" data-view="wide" aria-pressed="true">Компьютер</button>
           <button type="button" data-view="phone" aria-pressed="false">Телефон</button>
         </div>
-        <div class="preview-links"><a href="#feed">К ленте ↓</a><a href="#scheduled">Темы из календаря ↓</a></div>
       </div>
     </div>
+    <nav class="preview-jumps" aria-label="Быстрые переходы">
+      <a href="#feed">К ленте ↓</a>
+      <a href="#scheduled">Темы из календаря ↓</a>
+    </nav>
+    <div class="social-workspace">
+      <nav class="sim-rail" aria-label="Навигация предпросмотра">
+        <a href="#feed"><span aria-hidden="true">≡</span>Лента сообщества</a>
+        <a href="#about"><span aria-hidden="true">ⓘ</span>О сообществе</a>
+        <a href="#projects"><span aria-hidden="true">▦</span>Проекты</a>
+        <a href="#process"><span aria-hidden="true">▤</span>Как я работаю</a>
+        <a href="#services"><span aria-hidden="true">◫</span>Услуги</a>
+        <a href="#scheduled"><span aria-hidden="true">▣</span>Темы из календаря</a>
+        <a class="rail-back" href="index.html"><span aria-hidden="true">←</span>К плану запуска</a>
+      </nav>
     <div class="sim-frame" id="sim-frame" data-mode="wide">
       <div class="frame-top">
-        <span><span class="frame-dot" aria-hidden="true"></span> Макет ВК</span>
-        <label>Обложка <select id="cover-choice"><option value="original">Стрешнево</option><option value="concept">Концепт из ChatGPT</option></select></label>
+        <span class="demo-label"><span class="frame-dot" aria-hidden="true"></span> Режим предпросмотра</span>
+        <label><span>Обложка</span><select id="cover-choice"><option value="original">Стрешнево</option><option value="concept">Концепт из ChatGPT</option></select></label>
       </div>
       <section class="community-card" aria-labelledby="community-name">
-        <img class="community-cover" id="community-cover" src="assets/cover.jpg" alt="Обложка PLATO interior с визуализацией квартиры в Стрешневе" width="1920" height="768">
+        <figure class="cover-figure">
+          <img class="community-cover" id="community-cover" src="assets/cover.jpg" alt="Обложка PLATO interior с визуализацией квартиры в Стрешневе" width="1920" height="768">
+        </figure>
         <div class="community-identity">
           <img class="identity-avatar" src="assets/avatar.png" width="78" height="78" alt="">
-          <div class="identity-text"><h2 id="community-name">ПЛАТО Интерьеры</h2><p>Дизайн квартир в Москве · Елена Плато</p></div>
+          <div class="identity-text"><h2 id="community-name">ПЛАТО Интерьеры</h2><p>Елена Плато · дизайн квартир в Москве</p><p class="identity-intro">От планировки и света до решений на стройке</p></div>
           <button class="button primary" id="message-open" type="button">Написать</button>
         </div>
         <nav class="community-nav" aria-label="Разделы сообщества">
@@ -58,10 +74,17 @@
       <div class="sim-layout">
         <section class="main-panel" id="main-panel" aria-label="Содержимое сообщества"></section>
         <aside class="sim-aside" aria-label="Сведения о сообществе">
-          <div class="sim-card"><h2>О сообществе</h2><p>Дизайн-проекты квартир, планировка и авторский надзор. Проекты и стройки в Москве.</p><button class="text-button" type="button" data-panel="about">Читать описание →</button></div>
-          <div class="sim-card"><h2>Стартовые материалы</h2><ul><li><a href="#post-1">Квартира в Стрешневе</a></li><li><a href="#post-2">Этапы дизайн-проекта</a></li><li><a href="#post-3">Подсветка в санузле</a></li><li><a href="#post-4">Стройка Foriver</a></li></ul></div>
+          <div class="sim-card project-list">
+            <h2>Проекты из портфолио</h2>
+            <button type="button" data-gallery="project"><img src="assets/975-978.jpg" alt="" width="56" height="48"><span><strong>ЖК Стрешнево</strong><small>45 м² · визуализация</small></span></button>
+            <button type="button" data-gallery="bathroom"><img src="assets/905-905.jpg" alt="" width="56" height="48"><span><strong>Матвеевский Парк</strong><small>Реализация</small></span></button>
+            <button type="button" data-gallery="site"><img src="assets/970-972.jpg" alt="" width="56" height="48"><span><strong>ЖК Foriver</strong><small>165 м² · стройка</small></span></button>
+          </div>
+          <div class="sim-card"><h2>Стартовые записи</h2><ul><li><a href="#post-1">Квартира в Стрешневе</a></li><li><a href="#post-2">Этапы дизайн-проекта</a></li><li><a href="#post-3">Подсветка в санузле</a></li><li><a href="#post-4">Стройка Foriver</a></li></ul></div>
+          <div class="sim-card"><h2>Исходный канал</h2><p>Другие проекты и заметки Елены о ремонте.</p><a href="https://t.me/plato_interior" target="_blank" rel="noopener">PLATO interior в Telegram ↗</a></div>
         </aside>
       </div>
+    </div>
     </div>
   </main>
   <footer class="wrap footer"><a href="index.html">← Вернуться к плану запуска</a><span>PLATO interior · макет сообщества</span></footer>
